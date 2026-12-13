@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>naPINN · M.S. Thesis Defense</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<!--
+  Each <section class="slide"> is one 1920 x 1080 page.
+  data-section / data-title / data-msg fill the header, title and one-line message (js/deck.js).
+  Numbers for charts and tables live in js/data.js.
+-->
+<div class="stage">
+
+<!-- 1 -->
+<section class="slide cover">
+  <img class="logo" src="assets/img/snu_emblem.png" alt="서울대학교">
+  <div class="kicker">석사논문심사</div>
+  <h1>naPINN: Noise-Adaptive Physics-Informed<br>Neural Networks for Recovering Physics<br>from Corrupted Measurements</h1>
+  <div class="ko">오염된 측정값으로부터 물리 현상을 복원하기 위한 노이즈 적응형 물리 정보 신경망</div>
+  <div class="meta"><span>서울대학교 산업공학과</span><span class="who">김한결</span><span>2026. 12. 14.</span></div>
+  <div class="hero"></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-section="Curriculum Vitae" data-title="학생 소개">
+  <div class="row fill" style="gap:36px">
+    <div class="card col idc">
+      <div>
+        <div class="cv-name"><b>김한결</b><span>Hankyeol Kim</span></div>
+        <div class="id-aff">서울대학교 산업공학과 석사과정<br>DSBA 연구실</div>
+      </div>
+      <div class="id-list">
+        <div class="k">지도교수</div>
+        <div class="v">강필성 교수님, 박명주 교수님</div>
+        <div class="k">관심 연구 분야</div>
+        <div class="chips"><span>물리 정보 신경망</span><span>언어모델</span><span>컴퓨터 비전</span><span>피지컬AI</span></div>
+      </div>
+      <div class="row center" style="gap:26px">
+        <img src="assets/img/snu_emblem.png" alt="서울대학교" style="height:88px;display:block">
+        <img src="assets/img/dsba_logo.png" alt="DSBA 연구실" style="height:92px;display:block">
+      </div>
+    </div>
+    <div class="col grow" style="gap:14px">
+      <div class="frame ents">
+        <div class="ft big">학력</div>
+        <div class="ent"><div class="ti">서울대학교 산업공학과</div><div class="when">2025.03 – 현재</div><div class="de">석사과정 · DSBA 연구실 (박사과정 진학 예정)</div></div>
+        <div class="ent"><div class="ti">서울대학교 물리천문학부</div><div class="when">2020.03 – 2025.02</div><div class="de">학사</div></div>
+      </div>
+      <div class="frame ents">
+        <div class="ft big">경력</div>
+        <div class="ent"><div class="ti">Lunosoft Inc.</div><div class="when">2024.02 – 2024.11</div><div class="de">Project Manager</div></div>
+        <div class="ent"><div class="ti">AIARA Inc.</div><div class="when">2022.12 – 2024.02</div><div class="de">Project Management Team Leader, Project Manager, App Developer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-section="Curriculum Vitae" data-title="학생 소개">
+  <div class="pubs">
+    <div class="frame" style="padding:28px 30px 22px">
+      <div class="ft big">Under Review</div>
+      <div class="pub"><span class="n">1</span><div><div class="ti">Dynamical State-Space Diffusion for Spatiotemporal Prediction</div><div class="me">Woojun Lee*, <b>Hankyeol Kim</b>*, Pilsung Kang† · <span class="vn">ICLR 2027</span></div></div></div>
+      <div class="pub"><span class="n">2</span><div><div class="ti">Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration</div><div class="me"><b>Hankyeol Kim</b>, Pilsung Kang† · <span class="vn">ARR 2026</span></div></div></div>
+    </div>
+    <div class="frame" style="margin-top:44px;padding:28px 30px 22px">
+      <div class="ft big">Presentations</div>
+      <div class="pub"><span class="n">1</span><div><div class="ti">naPINN: Noise-Adaptive Physics-Informed Neural Networks for Recovering Physics from Corrupted Measurements</div><div class="me"><b>Hankyeol Kim</b>, Pilsung Kang† · <span class="vn">NeurIPS 2026 Sim2Sci Workshop</span></div></div></div>
+      <div class="pub"><span class="n">2</span><div><div class="ti">Same Answer, Different Confidence: Protocol Sensitivity in LLM Confidence Calibration</div><div class="me"><b>Hankyeol Kim</b>, Pilsung Kang† · <span class="vn">2026 한국데이터마이닝학회 하계학술대회</span>, 2026.08.24</div></div></div>
+      <div class="pub"><span class="n">3</span><div><div class="ti">Oddin: Latent Visual Reasoning in Unified Multimodal Models via Self-Distillation from Image Generation</div><div class="me">Jaeyong Ko*, <b>Hankyeol Kim</b>*, Pilsung Kang† · <span class="vn">WACV 2027 Latent Visual Reasoning Workshop</span> (예정)</div></div></div>
+    </div>
+    <div class="fn">* Co-first author &nbsp;·&nbsp; † Corresponding author</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-section="Curriculum Vitae" data-title="학생 소개">
+  <div class="pubs roomy frame" style="padding:20px 30px 34px">
+    <div class="ft big">Projects (산학·정부과제)</div>
+    <div class="pub"><span class="n">1</span><div><div class="ti">제조AI 데이터 밸류체인 기반조성을 위한 통합 품질인증 플랫폼 및 현장 수집체계 구축</div><div class="me">MOTIE (National R&amp;D Project) · 2026.07 – 현재</div></div></div>
+    <div class="pub"><span class="n">2</span><div><div class="ti">보험 리모델링 전략 선택 조합 최적화를 위한 Contextual Bandit 기반 정책 최적화 프레임워크 개발</div><div class="me">Meritz Fire &amp; Marine Insurance · 2026.04 – 2027.12</div></div></div>
+    <div class="pub"><span class="n">3</span><div><div class="ti">생성형AI기반 업무자동화를 위한 데이터 구축 및 학습/추론 최적화 연구</div><div class="me">Samsung Fire &amp; Marine Insurance · 2025.03 – 2026.03</div></div></div>
+    <div class="pub"><span class="n">4</span><div><div class="ti">위치 정보를 활용한 개인별 일상 패턴 기반 이상 상황 탐지 모델 연구</div><div class="me">ETRI · 2025.07 – 2025.11</div></div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-section="CONTENTS" data-title="발표 순서">
+  <div class="col fill" style="justify-content:center">
+    <div class="toc big">
+      <div class="t"><span class="n">01</span>Background</div>
+      <div class="t"><span class="n">02</span>Motivation</div>
+      <div class="t"><span class="n">03</span>Method</div>
+      <div class="t"><span class="n">04</span>Experiments</div>
+      <div class="t"><span class="n">05</span>Conclusion</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide divider" data-sec="1">
+  <div class="num">01</div>
+  <h1>Background</h1>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-section="01 · Background" data-title="편미분 방정식 &lt;small&gt;(Partial Differential Equation, PDE)&lt;/small&gt;">
+  <div class="col fill stack">
+    <ul class="bl" style="gap:30px">
+      <li><b>PDE (편미분 방정식)</b>란, 여러 변수에 대한 함수의 편미분을 포함하는 방정식</li>
+      <li><b>Field</b>: 위치와 시간마다 정해지는 값 <span class="tex">u(x, y, t)</span></li>
+    </ul>
+    <div class="row" style="gap:24px">
+      <div class="frame grow col center">
+        <div class="ft"><i class="tag">예시 1</i>Burgers equation</div>
+        <div class="eq short" style="margin-top:0"><span class="tex">u_t + (\mathbf{u}\cdot\nabla)\,u \;=\;</span><span class="co"><span class="tex">\nu</span><span class="lab"><b>Coefficient</b>: 식 안의 물성치 (점도)</span></span><span class="tex">\Delta u</span></div>
+        <img src="assets/img/burgers.gif" alt="Burgers 방정식 해의 시간 변화" style="width:370px;height:370px;display:block">
+      </div>
+      <div class="frame grow col center">
+        <div class="ft"><i class="tag">예시 2</i><span><span class="tex">\lambda</span>–<span class="tex">\omega</span> reaction–diffusion</span></div>
+        <div class="eq" style="margin:0 0 86px"><span class="tex">u_t \;=\; \Delta u + \lambda(A)\,u - \omega(A)\,v</span></div>
+        <img src="assets/img/lambdaomega.gif" alt="λ–ω reaction–diffusion 해의 시간 변화" style="width:370px;height:370px;display:block">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-section="01 · Background" data-title="Coefficient에 따른 물리 현상의 변화">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>같은 PDE, 같은 초기 조건이라도 <b>coefficient</b>의 값에 따라 전혀 다른 현상이 나타남</li>
+    </ul>
+    <div class="frame">
+    <div class="ft"><i class="tag">예시</i><span>점도 <span class="tex">\nu</span>에 따라 달라지는 2D Burgers equation의 양상</span></div>
+    <div class="row between" style="gap:0">
+      <figure class="coef"><div data-coef="0" role="img" aria-label="ν = 0.01일 때 Burgers 해의 시간 변화 (3D surface)"></div><figcaption><span class="tex">\nu = 0.01</span></figcaption></figure>
+      <figure class="coef"><div data-coef="1" role="img" aria-label="ν = 0.05일 때 Burgers 해의 시간 변화 (3D surface)"></div><figcaption><span class="tex">\nu = 0.05</span></figcaption></figure>
+      <figure class="coef"><div data-coef="2" role="img" aria-label="ν = 0.25일 때 Burgers 해의 시간 변화 (3D surface)"></div><figcaption><span class="tex">\nu = 0.25</span></figcaption></figure>
+    </div>
+    <div class="coef-time" style="margin-top:18px">
+      <span><span class="tex">u(x, y, t)</span> (같은 초기 조건)</span>
+      <span class="track"><i data-coef-bar></i></span>
+      <span class="clock"><span class="tex">t</span> = <b data-coef-clock>0.00</b> / 3.00</span>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-section="01 · Background" data-title="역문제 &lt;small&gt;(Inverse Problem)&lt;/small&gt;">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li><b>역문제</b>: 측정값으로부터 그 현상의 전체 field와 PDE의 미지 coefficient를 추정하는 문제
+        <ul><li>정문제 (forward problem): PDE와 coefficient가 주어졌을 때 해 (field)를 계산하는 문제</li></ul>
+      </li>
+      <li>센서는 sparse하게 배치되므로, 측정값은 <b>일부 위치에서만</b> 주어짐</li>
+    </ul>
+    <div class="frame">
+      <div class="ft"><i class="tag">예시</i>Cylinder 주위 유동 (2D Navier–Stokes simulation)</div>
+      <div style="display:grid;grid-template-columns:52.5% 47.5%;width:1560px;margin:0 auto 12px;font-size:36px">
+        <div>Sparse한 센서들의 측정값</div>
+        <div>전체 field</div>
+      </div>
+      <div style="position:relative;width:1560px;margin:0 auto">
+        <img src="assets/img/cylinder_sensors.gif" alt="센서 위치의 측정값(왼쪽)과 전체 유동장(오른쪽)" style="width:1560px;display:block">
+        <div class="arrow navy-a" style="position:absolute;left:calc(50% - 26px);top:50%;width:52px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-section="01 · Background" data-title="PINN: Physics-Informed Neural Network">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>Neural network를 <b class="c-data">data</b>와 <b class="c-pde">물리 법칙 (PDE)</b>, 두 기준으로 동시에 학습: <span class="tex">\mathcal{L} = \textcolor{#12876f}{\mathcal{L}_{\mathrm{data}}} + \textcolor{#c0701f}{\mathcal{L}_{\mathrm{PDE}}}</span></li>
+      <li>PDE를 loss에 반영하므로, <span class="mark">희소한 측정 데이터로도 높은 예측력</span>을 가질 수 있음</li>
+    </ul>
+    <div class="row center" style="gap:0;height:222px">
+      <div class="box" style="width:290px;height:104px;white-space:nowrap"><b style="font-weight:400">입력 <span class="tex">(x, y, t)</span></b></div>
+      <div class="arrow" style="margin:0 22px"></div>
+      <div class="box solid" style="width:330px;height:140px"><b>Neural network</b></div>
+      <div class="arrow" style="margin:0 22px"></div>
+      <div class="box" style="width:320px;height:104px;white-space:nowrap"><b style="font-weight:400">예측 <span class="tex">u(x, y, t)</span></b></div>
+      <svg width="84" height="222" viewBox="0 0 84 222" style="flex:none">
+        <g stroke="#3a4252" stroke-width="2" fill="#3a4252">
+          <line x1="8" y1="101" x2="70" y2="58"/><path d="M78,52 L64,54 L71,65 Z" stroke="none"/>
+          <line x1="8" y1="121" x2="70" y2="164"/><path d="M78,170 L64,168 L71,157 Z" stroke="none"/>
+        </g>
+      </svg>
+      <div class="col grow" style="gap:14px">
+        <div class="box left" style="height:104px;padding:4px 26px;border-color:var(--c-data)"><b class="c-data">Data loss <span class="tex">\mathcal{L}_{\mathrm{data}}</span></b><span>측정값과 예측의 차이</span></div>
+        <div class="box left" style="height:104px;padding:4px 26px;border-color:var(--c-pde)"><b class="c-pde">PDE loss <span class="tex">\mathcal{L}_{\mathrm{PDE}}</span></b><span>예측이 PDE를 어기는 정도</span></div>
+      </div>
+    </div>
+    <div class="row center frag" data-f="1" style="justify-content:center;gap:90px">
+      <div data-anim="pinnData" data-f="2" role="img" aria-label="data만 쓴 학습: 측정값이 없는 구간에서 곡선이 실제 해와 달라지는 과정" style="width:700px;height:366px;flex:none"></div>
+      <div data-anim="pinnPhys" data-f="3" role="img" aria-label="data와 물리 법칙을 함께 쓴 학습: 곡선이 전체 구간에서 실제 해를 따라가는 과정" style="width:700px;height:366px;flex:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-section="01 · Background" data-title="역문제를 위한 PINN">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>PDE의 형태는 알지만 coefficient는 모를 때, 희소한 측정값으로부터 <b>전체 field와 coefficient를 함께 추정</b></li>
+      <li>미지 coefficient <span class="tex">\nu</span>도 network weight처럼 <b>학습 변수</b>로 두고, 같은 loss로 동시에 최적화</li>
+    </ul>
+    <div style="display:grid;grid-template-columns:390px 66px 430px 160px 390px 66px 218px;grid-template-rows:390px auto;row-gap:16px;justify-content:center;align-items:center;justify-items:center;font-size:37px">
+      <img src="assets/img/sensors_15x15.png" alt="15×15 센서 위치의 측정값" style="width:390px;height:390px">
+      <div style="font-size:64px;color:var(--muted);font-weight:300">+</div>
+      <div class="box" style="width:430px;height:390px;gap:66px;padding:14px 8px">
+        <div class="tex d" style="font-size:33px">u_t + (\mathbf{u}\cdot\nabla)\,u \;=\; \nu\,\Delta u</div>
+        <div class="tex d" style="font-size:44px">\textcolor{#c0701f}{\nu \;=\; ?}</div>
+      </div>
+      <div class="col center" style="gap:14px"><span class="navy" style="font-size:35px">PINN</span><div class="arrow navy-a" style="width:120px"></div><span style="height:44px"></span></div>
+      <img src="assets/img/burgers_recovered.png" alt="복원된 전체 field" style="width:390px;height:390px">
+      <div style="font-size:64px;color:var(--muted);font-weight:300">+</div>
+      <div class="box" style="width:200px;height:390px"><div class="tex" style="font-size:90px;color:var(--navy)">\nu</div></div>
+      <div>희소한 측정값</div><div></div><div>PDE (coefficient 미지)</div><div></div><div>전체 field</div><div></div><div>Coefficient</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide divider" data-sec="2">
+  <div class="num">02</div>
+  <h1>Motivation</h1>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-section="02 · Motivation" data-title="측정 noise의 발생">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>실제 실험에서는 여러 요인으로 인해 측정에서 noise 발생 가능</li>
+      <li><b>일부 noisy한 측정값</b>이 시스템 (field와 coefficient)의 <b>추정을 방해</b>할 수 있음</li>
+    </ul>
+    <div class="row" style="gap:24px">
+      <div class="frame" style="flex:none;padding-left:16px;padding-right:16px">
+      <div class="ft"><i class="tag">예시 1</i>1D damped oscillator (개념도)</div>
+      <div class="row" style="gap:0">
+        <div data-anim="outClean" data-f="1" role="img" aria-label="정상 측정값으로 학습: 곡선이 실제 해를 따라가고 coefficient 추정이 4.04로 수렴" style="width:490px;height:490px;flex:none"></div>
+        <div data-anim="outCorr" data-f="2" role="img" aria-label="일부 측정값이 큰 noise를 포함한 경우의 학습: 곡선이 outlier 쪽으로 끌려가고 coefficient 추정이 8.83이 됨" style="width:490px;height:490px;flex:none"></div>
+      </div>
+      </div>
+      <div class="frag frame grow col vcenter" data-f="3" style="padding-left:16px;padding-right:16px">
+        <div class="ft"><i class="tag">예시 2</i>Burgers, 10% outlier</div>
+        <div style="display:grid;grid-template-columns:repeat(3,204px);gap:8px 16px;font-size:31px;text-align:center">
+          <img src="assets/img/burgers_true.png" alt="Burgers true field" style="width:204px;height:202px;display:block">
+          <img src="assets/img/burgers_pinn.png" alt="standard PINN 복원 결과" style="width:204px;height:202px;display:block">
+          <img src="assets/img/burgers_pinn_err.png" alt="standard PINN의 절대 오차" style="width:204px;height:202px;display:block">
+          <div>True</div><div>PINN</div><div>절대 오차</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-section="02 · Motivation" data-title="선행 연구 및 한계">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>대부분의 PINN 연구는 <b>clean하거나 Gaussian noise만 있는 측정값</b>을 가정</li>
+      <li>Noise를 다룬 선행 연구는 <b class="c-fam1">robust loss</b>와 <b class="c-fam2">probabilistic</b>, 두 계열</li>
+    </ul>
+    <div class="prior">
+      <div class="grp bare">
+        <div class="row">
+          <div class="pm"><div data-fig="loss" data-kind="mse" data-color="#3a4252" style="height:230px;width:270px"></div><b>PINN <small>(MSE)</small></b><span>Gaussian noise 가정</span></div>
+        </div>
+      </div>
+      <div class="grp fam1">
+        <div class="gh">Robust loss: data loss의 형태를 변경</div>
+        <div class="row">
+          <div class="pm"><div data-fig="loss" data-kind="l1" data-color="#6b4ea0" style="height:230px;width:300px"></div><b>LAD-PINN <small>(<span class="tex">\ell_1</span> loss)</small></b><span>Laplace noise 가정</span></div>
+          <div class="pm"><div data-fig="loss" data-kind="q" data-color="#6b4ea0" style="height:230px;width:300px"></div><b>OrPINN <small>(<span class="tex">q</span>-Gaussian loss)</small></b><span>Heavy-tail noise 가정</span></div>
+        </div>
+        <div class="gl">한계: noise의 형태를 학습 전에 고정</div>
+      </div>
+      <div class="grp fam2">
+        <div class="gh">Probabilistic: noise를 확률 모형으로 다룸</div>
+        <div class="row">
+          <div class="pm"><div data-fig="loss" data-kind="gauss" data-color="#b8336a" style="height:230px;width:300px"></div><b>B-PINN</b><span>Gaussian likelihood 가정</span></div>
+          <div class="pm"><div data-fig="loss" data-kind="ebm" data-color="#b8336a" style="height:230px;width:300px"></div><b>PINN-EBM</b><span>Noise density <span class="tex">p_\phi</span>를 학습</span></div>
+        </div>
+        <div class="gl">한계: 개별 측정값의 reliability는 판단하지 않음</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-section="02 · Motivation" data-title="핵심 연구 동기">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>모든 측정값을 똑같이 믿는 대신, <span class="mark">각 측정값의 reliability를 판단</span>해 학습에 반영하는 정도를 조절
+        <ul><li>Noise의 형태를 미리 가정하지 않고도 noisy한 측정값에 대응할 수 있는 PINN framework</li></ul>
+      </li>
+    </ul>
+    <div class="row between center">
+      <div class="frame" style="flex:none;padding:34px 10px 14px"><div class="ft"><i class="tag">예시</i>1D damped oscillator (개념도)</div><div data-anim="gated" data-f="1" role="img" aria-label="일부 측정값이 큰 noise를 포함한 예시: 모든 측정값을 같은 비중으로 학습하면 coefficient 추정이 8.83이 되고, 측정값마다 weight를 반영해 다시 학습하면 4.15로 돌아옴" style="width:900px;height:510px;flex:none"></div></div>
+      <div class="col" style="width:740px;gap:26px;flex:none">
+        <div class="box left" style="padding:20px 30px;gap:8px">
+          <span>기존: 모든 측정값을 같은 비중으로 반영</span>
+          <div class="tex d l" style="font-size:38px">\mathcal{L}_{\mathrm{data}} \;=\; \frac{1}{N_d}\sum_{i=1}^{N_d} r_i^{\,2}</div>
+        </div>
+        <div class="box left frag" data-f="1" style="padding:20px 30px;gap:8px;border-color:var(--navy);background:#fff">
+          <span>제안: 측정값마다 reliability weight <span class="tex">g_i \in [0, 1]</span></span>
+          <div class="tex d l" style="font-size:38px">\mathcal{L}_{\mathrm{data}} \;=\; \frac{1}{N_d}\sum_{i=1}^{N_d} \textcolor{#214782}{g_i}\, r_i^{\,2}</div>
+          <span><span class="tex">g_i \approx 1</span>: 그대로 반영 &nbsp;·&nbsp; <span class="tex">g_i \approx 0</span>: 학습에서 제외</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-section="02 · Motivation" data-title="Reliability의 판단 기준">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>Residual의 크기 <span class="tex">|r|</span>가 아니라, 학습 중에 추정한 noise 분포에서의 <b>likelihood</b> <span class="tex">p(r)</span>로 판단</li>
+      <li>Noise가 비대칭이거나 multimodal이면 두 기준이 <b>서로 다른 측정값</b>을 고름</li>
+    </ul>
+    <div class="row center between">
+      <div data-fig="keyobs" style="width:1040px;height:500px"></div>
+      <div class="col" style="width:620px">
+        <div class="keys card" style="row-gap:18px;grid-template-columns:70px 1fr;padding:22px 30px">
+          <span class="k" style="font-size:48px">A</span><span>크지만 흔한 residual</span>
+          <span class="k" style="font-size:48px;color:var(--orange)">B</span><span>작지만 드문 residual</span>
+          <span class="k" style="font-size:48px;color:var(--muted)">C</span><span>Outlier</span>
+        </div>
+        <table class="t frag" data-f="1" style="margin-top:36px;font-size:35px">
+          <thead><tr><th style="text-align:left;font-size:31px">판단 기준</th><th style="font-size:31px">정상에 가까운 순서</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--ink)">크기 <span class="tex">|r|</span></td><td style="color:var(--ink)">B → A → C</td></tr>
+            <tr><td style="color:var(--navy)">Likelihood <span class="tex">p(r)</span></td><td style="color:var(--navy)">A → B → C</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide divider" data-sec="3">
+  <div class="num">03</div>
+  <h1>Method</h1>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-section="03 · Method" data-title="문제 설정 &lt;small&gt;(Problem Setting)&lt;/small&gt;">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li><b class="c-data">측정 지점</b>: 센서가 값을 측정한 위치와 시각 <span class="tex">(\mathbf{x}_i, t_i)</span>, 측정값 <span class="tex">y_i</span>가 주어짐
+        <ul><li><b>Residual</b> <span class="tex">r_i = y_i - \hat{u}_\theta(\mathbf{x}_i, t_i)</span>: 측정값과 network 예측의 차이 &nbsp;→&nbsp; <span class="tex">\textcolor{#12876f}{\mathcal{L}_{\mathrm{data}} = \tfrac{1}{N_d}\textstyle\sum_i r_i^{\,2}}</span></li></ul>
+      </li>
+      <li><b class="c-pde">Collocation points</b>: 예측이 PDE를 만족하는지 검사하는 점 <span class="tex">(\mathbf{x}_j, t_j)</span>
+        <ul>
+          <li>측정값이 필요 없으므로, 센서가 없는 곳을 포함해 어디에서든 뽑을 수 있음</li>
+          <li>예측을 미분해 PDE에 대입했을 때 어긋나는 정도 &nbsp;→&nbsp; <span class="tex">\textcolor{#c0701f}{\mathcal{L}_{\mathrm{PDE}} = \tfrac{1}{N_c}\textstyle\sum_j \big(\mathcal{N}[\hat{u}_\theta] - f\big)^2\big|_{(\mathbf{x}_j,\,t_j)}}</span></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="row between">
+      <div class="frag" data-f="1"><div data-anim="setupData" role="img" aria-label="측정 지점마다 측정값과 network 예측 곡선 사이의 세로 간격이 residual" style="width:820px;height:400px"></div></div>
+      <div class="frag" data-f="2"><div data-anim="setupColl" role="img" aria-label="Collocation points: 측정값이 없는 곳을 포함해 예측 곡선 위 여러 점에서 PDE를 검사" style="width:820px;height:400px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-cont data-section="03 · Method" data-title="문제 설정 &lt;small&gt;(Problem Setting)&lt;/small&gt;">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li><b class="c-data">측정 지점</b>: 센서가 값을 측정한 위치와 시각 <span class="tex">(\mathbf{x}_i, t_i)</span>, 측정값 <span class="tex">y_i</span>가 주어짐
+        <ul><li><b>Residual</b> <span class="tex">r_i = y_i - \hat{u}_\theta(\mathbf{x}_i, t_i)</span>: 측정값과 network 예측의 차이 &nbsp;→&nbsp; <span class="tex">\textcolor{#12876f}{\mathcal{L}_{\mathrm{data}} = \tfrac{1}{N_d}\textstyle\sum_i r_i^{\,2}}</span></li></ul>
+      </li>
+      <li><b class="c-pde">Collocation points</b>: 예측이 PDE를 만족하는지 검사하는 점 <span class="tex">(\mathbf{x}_j, t_j)</span>
+        <ul>
+          <li>측정값이 필요 없으므로, 센서가 없는 곳을 포함해 어디에서든 뽑을 수 있음</li>
+          <li>예측을 미분해 PDE에 대입했을 때 어긋나는 정도 &nbsp;→&nbsp; <span class="tex">\textcolor{#c0701f}{\mathcal{L}_{\mathrm{PDE}} = \tfrac{1}{N_c}\textstyle\sum_j \big(\mathcal{N}[\hat{u}_\theta] - f\big)^2\big|_{(\mathbf{x}_j,\,t_j)}}</span></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="frame cont-new" style="padding:30px 24px 16px">
+    <div class="ft"><i class="tag">예시</i><span><span class="tex">\lambda</span>–<span class="tex">\omega</span> reaction–diffusion benchmark</span></div>
+    <div class="row between">
+      <div class="row center" style="gap:30px;flex:none">
+        <img src="assets/img/lo_sensors.png" alt="λ–ω benchmark의 한 시각: 15×15 센서 위치의 측정값" style="width:370px;height:370px;flex:none">
+        <ul class="bl" style="gap:18px;font-size:32px;white-space:nowrap">
+          <li><b class="c-data">측정 지점</b>: 15×15 센서</li>
+          <li>모든 시각에서 측정</li>
+          <li>점의 색: 측정값 <span class="tex">y_i</span></li>
+        </ul>
+      </div>
+      <div class="frag row center" data-f="1" style="gap:30px;flex:none">
+        <img src="assets/img/lo_collocation.png" alt="같은 영역의 collocation points: 100×100 격자" style="width:370px;height:370px;flex:none">
+        <ul class="bl" style="gap:18px;font-size:32px;white-space:nowrap">
+          <li style="white-space:nowrap"><b class="c-pde">Collocation points</b>: 100×100 격자</li>
+          <li>측정값 없이 PDE만 검사</li>
+          <li>Update마다 10,000개를 추출</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-section="03 · Method" data-title="naPINN &lt;small&gt;(Noise-Adaptive Physics-Informed Neural Network)&lt;/small&gt;">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>PINN은 그대로 두고, data loss에서 측정값마다 <b>reliability weight</b> <span class="tex">g_i \in [0, 1]</span>를 곱함</li>
+      <li>학습 중 아래 세 요소가 각 측정값 residual의 reliability를 <b>data-driven</b>하게 평가</li>
+    </ul>
+    <div data-anim="framework" data-f="1" role="img" aria-label="naPINN framework: PINN, density estimator, reliability gate, rejection cost와 loss를 차례로 강조" style="width:1720px;height:418px"><img src="assets/img/framework.png" alt="" style="width:1720px;display:block"><i class="frag" data-f="2"></i><i class="frag" data-f="3"></i><i class="frag" data-f="4"></i><i class="frag" data-f="5"></i></div>
+    <div class="numlist cards" style="grid-template-columns:1fr 1fr 1.2fr">
+      <div class="item"><span class="n">1</span><h3>Density estimator</h3><p>Residual이 따르는 분포를 추정</p></div>
+      <div class="item"><span class="n">2</span><h3>Reliability gate</h3><p>드문 residual일수록 작은 <span class="tex">g_i</span></p></div>
+      <div class="item"><span class="n">3</span><h3>Rejection cost</h3><p>과도한 제외를 막는 정칙화<small>(regularization)</small></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-section="03 · Method" data-title="Step 1. Residual density">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>각 batch마다 측정 데이터의 residual이 갖는 <b>분포 (density)</b>를 학습 중에 추정</li>
+      <li>즉, "이 분포에서 각 residual이 얼마나 흔한 값인가 (<b>likelihood</b>)"를 reliability의 근거로 사용</li>
+    </ul>
+    <div class="row between center" style="gap:20px">
+      <div class="col center" style="width:1040px;flex:none">
+        <div data-anim="density" data-part="1" data-f="1" role="img" aria-label="개념도: residual들이 축 위에 모여 histogram을 이루고, estimator가 그 density를 학습한 뒤, 흔한 값 A는 높은 likelihood를, 드문 값 B와 C는 낮은 likelihood를 받음" style="width:1040px;height:590px"></div>
+      </div>
+      <div class="col side card" style="width:660px;height:590px;flex:none;justify-content:center">
+        <div class="lead">Running scale <span class="tex">\sigma_{\mathrm{run}}</span></div>
+        <ul class="bl" style="margin-top:20px;font-size:31px">
+          <li>Residual의 현재 크기를 나타내는 값: batch residual의 표준편차 <span class="tex">s_B</span>의 이동 평균</li>
+        </ul>
+        <div class="tex d l" style="font-size:31px;margin:22px 0 22px 42px">\sigma_{\mathrm{run}} \leftarrow (1-m)\,\sigma_{\mathrm{run}} + m\,s_B</div>
+        <ul class="bl" style="gap:20px;font-size:31px">
+          <li>매 update마다 갱신 (<span class="tex">m = 0.05</span>)</li>
+          <li>Residual을 나눠 정규화: <span class="tex">\tilde{r}_i = r_i / \sigma_{\mathrm{run}}</span>
+            <ul style="font-size:28px">
+              <li>학습 중 residual의 크기가 변해도 estimator의 입력 크기는 일정</li>
+              <li>한 batch의 outlier에 덜 흔들림</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-cont data-section="03 · Method" data-title="Step 1. Residual density">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>각 batch마다 측정 데이터의 residual이 갖는 <b>분포 (density)</b>를 학습 중에 추정</li>
+      <li>즉, "이 분포에서 각 residual이 얼마나 흔한 값인가 (<b>likelihood</b>)"를 reliability의 근거로 사용</li>
+    </ul>
+    <div class="row between center" style="gap:20px">
+      <div class="col center" style="width:1040px;flex:none">
+        <div data-anim="density" data-part="2" data-f="1" role="img" aria-label="개념도: residual들이 축 위에 모여 histogram을 이루고, estimator가 그 density를 학습한 뒤, 흔한 값 A는 높은 likelihood를, 드문 값 B와 C는 낮은 likelihood를 받음" style="width:1040px;height:590px"></div>
+      </div>
+      <div class="col side card" style="width:660px;height:590px;flex:none;justify-content:center"><div class="cont-new">
+        <div class="lead">EBM <small>(energy-based model)</small></div>
+        <ul class="bl" style="margin-top:20px;font-size:31px">
+          <li>Neural network <span class="tex">E_\phi</span>가 값마다 energy를 출력: energy가 낮을수록 density가 높음</li>
+        </ul>
+        <div class="tex d l" style="font-size:31px;margin:22px 0 22px 42px">p_\phi(\tilde{r}) = \frac{\exp(-E_\phi(\tilde{r}))}{Z_\phi}</div>
+        <ul class="bl" style="gap:20px;font-size:31px">
+          <li><span class="tex">Z_\phi</span>: 전체 넓이를 1로 만드는 상수</li>
+          <li>Noise 분포의 형태를 미리 가정하지 않음</li>
+          <li>Kernel density estimator, Gaussian mixture model 등 다른 방법으로 교체 가능</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-section="03 · Method" data-title="Step 2. Reliability gate">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>Likelihood가 높은 residual일수록 <b>큰 weight</b> (<span class="tex">g_i \to 1</span>), 낮을수록 <b>작은 weight</b> (<span class="tex">g_i \to 0</span>)를 부여</li>
+      <li>Sigmoid의 중심 위치 (cutoff <span class="tex">\tau</span>)와 기울기 (steepness <span class="tex">a</span>)를 <b>learnable parameter</b>로 설정하여 함께 학습</li>
+    </ul>
+    <div class="row between center" style="gap:20px">
+      <div data-anim="gate" data-f="1" role="img" aria-label="개념도: 각 residual의 likelihood를 구하고 gate가 이를 weight로 바꾸는 과정" style="width:1040px;height:590px;flex:none"><i class="frag" data-f="2"></i><i class="frag" data-f="3"></i></div>
+      <div class="col card" style="width:660px;flex:none;padding:36px 30px">
+        <div class="tex d l" style="font-size:35px">g_i = \mathrm{sigmoid}\big(a\,(z_i+\tau)\big)</div>
+        <div class="tex d l" style="font-size:35px;margin-top:22px">z_i = \frac{\ell_i-\mu_\ell}{\sigma_\ell}, \quad \ell_i = \log p_\phi(\tilde{r}_i)</div>
+        <div class="keys" style="margin-top:44px;row-gap:18px;grid-template-columns:62px 1fr;font-size:32px">
+          <span class="k tex" style="font-size:34px">z_i</span><span>표준화한 log-likelihood</span>
+          <span class="k tex" style="font-size:34px">\tau</span><span>Cutoff</span>
+          <span class="k tex" style="font-size:34px">a</span><span>Steepness</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-section="03 · Method" data-title="Step 3. Rejection cost">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>Gate만 두고 역전파 학습을 하면 data loss 최소화를 위해 residual 가중치를 <b>전부 0</b>으로 만들게 될 수 있음</li>
+      <li>따라서, 측정값 하나를 제외할 때마다 <b>비용</b> <span class="tex">\lambda_{\mathrm{rej}}</span>를 부과해, 꼭 필요한 경우에만 제외하도록 유도</li>
+    </ul>
+    <div class="card" style="display:grid;grid-template-columns:repeat(6,auto);justify-content:center;align-items:center;justify-items:center;column-gap:34px;row-gap:8px;font-size:32px;align-self:center;padding:14px 48px 16px">
+      <div class="tex d" style="font-size:37px">\mathcal{L}_{\mathrm{total}} \;=</div>
+      <div class="tex d" style="font-size:37px">\textcolor{#c0701f}{w_{\mathrm{PDE}}\,\mathcal{L}_{\mathrm{PDE}}}</div>
+      <div class="tex d" style="font-size:37px">+</div>
+      <div class="tex d" style="font-size:37px">\textcolor{#12876f}{\frac{1}{N_d}\sum_i g_i\, r_i^{\,2}}</div>
+      <div class="tex d" style="font-size:37px">+</div>
+      <div class="tex d" style="font-size:37px">\textcolor{#214782}{\lambda_{\mathrm{rej}}\,\frac{1}{N_d}\sum_i (1-g_i)}</div>
+      <div></div><div class="c-pde">PDE loss</div><div></div><div class="c-data">Weight를 곱한 data loss</div><div></div><div class="navy">낮은 weight에 대한 비용 (rejection cost)</div>
+    </div>
+    <div class="row center" style="gap:60px">
+      <div data-fig="prop1" style="width:760px;height:400px;flex:none"></div>
+      <div class="col grow" style="gap:30px">
+        <div class="lead" style="font-weight:400;font-size:40px">측정값 하나의 비용</div>
+        <div class="tex d l" style="font-size:34px">\min_{g\in[0,1]} \big\{\, g\,r^2 + \lambda_{\mathrm{rej}}(1-g) \,\big\} \;=\; \min\big\{\, r^2,\ \lambda_{\mathrm{rej}} \,\big\}</div>
+        <ul class="bl" style="font-size:36px;gap:16px">
+          <li><span class="tex">r^2 &lt; \lambda_{\mathrm{rej}}</span>: weight를 높이는 쪽이 비용이 작음</li>
+          <li><span class="tex">r^2 &gt; \lambda_{\mathrm{rej}}</span>: weight를 낮추는 쪽이 비용이 작음</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-section="03 · Method" data-title="Training schedule">
+  <ul class="bl" style="gap:14px;font-size:37px">
+    <li><b>Stage 1</b>: 일반 PINN을 학습해서 대략적으로 fitting (warm-up 단계)</li>
+    <li><b>Stage 2</b>: PINN을 고정하고, 그 residual로 density estimator만 먼저 학습</li>
+    <li><b>Stage 3</b>: 매 update마다 estimator와 PINN + gate를 한 step씩 함께 학습</li>
+  </ul>
+  <div class="fill" data-anim="sched" data-f="1" style="position:relative;margin-top:58px">
+    <div class="sched">
+      <div class="bar1"><b>Stage 1</b>Warm-up</div>
+      <div class="bar3"><b>Stage 3</b>Joint training: PINN + gate + estimator</div>
+      <div class="tick" style="left:0">0</div>
+      <div class="tick" style="left:16.666%;transform:translateX(-50%)">5,000</div>
+      <div class="tick" style="right:0">30,000 update (모든 baseline과 동일)</div>
+      <div class="stem"></div>
+      <div class="bar2"><b>Stage 2</b>Estimator 초기화 (PINN 고정)</div>
+    </div>
+    <i class="frag" data-f="2"></i><i class="frag" data-f="3"></i>
+    <div style="position:absolute;right:0;top:196px;width:960px">
+      <div class="cap" style="margin-bottom:6px">Joint training 중 cutoff <span class="tex">\tau</span> (<span class="tex">\lambda</span>–<span class="tex">\omega</span>, outlier 5 / 10 / 15%)</div>
+      <div data-cutoff role="img" aria-label="joint training 중 cutoff의 변화: outlier 5%는 약 2.8, 10%는 약 1.8, 15%는 약 1.3으로 수렴" style="width:960px;height:316px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-section="03 · Method" data-title="Joint training">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>매 training step마다 <b>density estimator</b>, <b>PINN</b>, <b>reliability gate</b>를 함께 최적화</li>
+      <li>PINN의 예측과 reliability 판단이 <span class="mark">서로를 개선하며 함께 안정적으로 수렴</span>
+        <ul>
+          <li>예측이 정확해질수록 residual이 noise를 정확히 드러내, density와 gate가 정확해짐</li>
+          <li>Gate가 정확해질수록 outlier의 영향이 줄어, 예측이 정확해짐</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="row between center" style="gap:36px">
+      <div data-anim="joint" data-f="1" role="img" aria-label="Joint update 한 번: PINN의 residual로 density estimator를 학습하고, 그 likelihood로 gate가 weight를 계산해 PINN과 gate를 학습. 이를 매 update마다 반복" style="width:960px;height:490px;flex:none"><i class="frag" data-f="2"></i><i class="frag" data-f="3"></i></div>
+      <div class="frag frame" data-f="4" style="flex:none;padding:36px 10px 12px">
+        <div class="ft">학습된 residual density (Burgers, 5% outlier)</div>
+        <div data-anim="jointDens" role="img" aria-label="실제 noise 분포, estimator 초기화 직후의 density, joint training 후의 density: joint training 후의 density가 실제 noise 분포에 더 가까움" style="width:700px;height:420px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide divider" data-sec="4">
+  <div class="num">04</div>
+  <h1>Experiments</h1>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-section="04 · Experiments" data-title="Experimental setup">
+  <div class="col fill stack">
+    <div class="row" style="gap:28px">
+      <div class="frame" style="flex:none">
+        <div class="ft">Simulated benchmark 3종 <small>(PDE가 정확히 성립)</small></div>
+        <div class="row" style="gap:24px">
+          <figure><img src="assets/img/allencahn.png" alt="Allen–Cahn reference solution" style="width:320px;height:320px;display:block"><figcaption>Allen–Cahn</figcaption></figure>
+          <figure><img src="assets/img/burgers_true.png" alt="Burgers reference solution" style="width:320px;height:320px;display:block"><figcaption>Burgers</figcaption></figure>
+          <figure style="width:320px"><img src="assets/img/lambdaomega.png" alt="λ–ω reaction–diffusion reference solution" style="width:320px;height:320px;display:block"><figcaption style="white-space:nowrap"><span class="tex">\lambda</span>–<span class="tex">\omega</span> reaction–diffusion</figcaption></figure>
+        </div>
+      </div>
+      <div class="frame grow">
+        <div class="ft">실제 측정 benchmark <small>(PDE는 근사)</small></div>
+        <figure><img src="assets/img/piv_sensors.png" alt="cylinder 주위 PIV 센서 배치 개념도" style="width:580px;height:311px;display:block;margin-top:9px"><figcaption>Cylinder PIV (RealPDEBench)</figcaption></figure>
+      </div>
+    </div>
+    <div class="row" style="gap:28px">
+      <div class="frame row center" style="flex:none;width:1060px;gap:30px">
+        <div class="ft">Corruption</div>
+        <div data-fig="noise" style="width:270px;height:160px;flex:none"></div>
+        <ul class="bl" style="gap:14px;font-size:34px"><li>Asymmetric mixture 포함 다양한 형태의 noise</li><li>5, 10, 15% outlier</li></ul>
+      </div>
+      <div class="frame grow col vcenter">
+        <div class="ft">Baseline</div>
+        <ul class="bl" style="gap:14px;font-size:34px"><li>PINN, B-PINN, LAD-PINN</li><li>OrPINN, PINN-EBM</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-section="04 · Experiments" data-title="Simulated benchmark 결과">
+  <div class="row fill" style="gap:44px">
+    <div class="col" style="width:1110px">
+      <div class="cap" style="margin-bottom:8px">rMAE, 15% outlier</div>
+      <div class="chart-frame fill"><div class="fill" data-chart="simRmae"></div></div>
+    </div>
+    <div class="col grow">
+      <div class="cap" style="margin-bottom:8px">Outlier 비율에 따른 rMSE</div>
+      <div data-legend="ratioAC" style="margin-bottom:8px"></div>
+      <div class="col fill" style="gap:8px">
+        <div class="chart-frame fill" style="padding:6px 10px"><div class="fill" data-chart="ratioAC"></div></div>
+        <div class="chart-frame fill" style="padding:6px 10px"><div class="fill" data-chart="ratioBG"></div></div>
+        <div class="chart-frame fill" style="padding:6px 10px"><div class="fill" data-chart="ratioLO"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-section="04 · Experiments" data-title="Qualitative 결과">
+  <div class="col fill center vcenter" style="margin:-10px 0 -14px">
+    <img class="fit" src="assets/img/qualitative.png" alt="세 benchmark의 복원 결과: true, naPINN, PINN, 각 오차">
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-section="04 · Experiments" data-title="Real PIV 결과">
+  <ul class="bl" style="margin-bottom:26px"><li>실측 데이터에서 비교 방법 중 <b>최저 오차</b>, 오염된 측정값의 <b>약 99%</b>를 제외</li></ul>
+  <div class="row fill" style="gap:40px">
+    <div class="col vcenter" style="width:440px">
+      <img src="assets/img/piv_sensors.png" alt="PIV 센서 배치 개념도" style="width:440px;display:block">
+      <div style="margin-top:26px;font-size:33px;line-height:1.7">
+        <div><span style="color:var(--navy-deep);margin-right:14px">●</span>Training sensor 192개</div>
+        <div><span style="color:#c5d0e4;margin-right:14px">●</span>평가 위치 7,747개</div>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="cap" style="margin-bottom:8px">학습에 쓰지 않은 위치에서의 rMAE</div>
+      <div class="chart-frame fill"><div class="fill" data-chart="pivRmae"></div></div>
+    </div>
+    <div class="col" style="width:400px">
+      <div class="cap" style="margin-bottom:8px">Gate가 제외한 비율 (%)</div>
+      <div class="chart-frame fill"><div class="fill" data-chart="pivGate"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-section="04 · Experiments" data-title="Ablation">
+  <ul class="bl" style="margin-bottom:26px"><li>Learned density와 trainable gate 중 <b>하나만 빠져도 오차가 크게 증가</b></li></ul>
+  <div class="row fill" style="gap:40px">
+    <div class="col vcenter center" style="width:810px">
+      <div class="abl">
+        <div></div><div class="cap" style="grid-column:2 / 4">Gate parameter</div>
+        <div></div><div>학습</div><div>고정</div>
+        <div class="rl">Learned<br>density</div>
+        <div class="cell" style="background:var(--navy);color:#fff">naPINN</div>
+        <div class="cell" style="background:#e39a00">Gate 고정</div>
+        <div class="rl">Residual<br>크기 <span class="tex">|r|</span></div>
+        <div class="cell" style="background:#00a383;color:#fff">Density 제거</div>
+        <div class="cell" style="background:#a9b1c0">둘 다 제거</div>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="cap" style="margin-bottom:8px">rMAE, 15% outlier</div>
+      <div class="chart-frame fill"><div class="fill" data-chart="ablation"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-section="04 · Experiments" data-title="Modularity &amp;amp; Robustness">
+  <ul class="bl" style="margin-bottom:26px"><li>Backbone을 변경해도 <b>효과가 유지</b>되고, <span class="tex">\lambda_{\mathrm{rej}}</span>는 <b>넓은 구간에서 안정적</b></li></ul>
+  <div class="row fill" style="gap:50px">
+    <div class="col" style="width:900px">
+      <div class="cap" style="margin-bottom:8px">Backbone별 rMAE (Allen–Cahn, 10% outlier)</div>
+      <div class="chart-frame fill"><div class="fill" data-chart="backbone"></div></div>
+    </div>
+    <div class="col grow">
+      <div class="cap" style="margin-bottom:8px"><span class="tex">\lambda_{\mathrm{rej}}</span>에 따른 오차 (Allen–Cahn, 15% outlier)</div>
+      <div class="col fill center vcenter"><img class="fit" src="assets/img/rej_cost.png" alt="rejection cost에 따른 rMAE와 rMSE"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 34 -->
+<section class="slide divider" data-sec="5">
+  <div class="num">05</div>
+  <h1>Conclusion</h1>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-section="05 · Conclusion" data-title="Conclusion">
+  <div class="col fill stack">
+    <ul class="bl">
+      <li>측정값마다 reliability weight를 학습하는 <b>naPINN</b>을 제안<ul><li>Residual density estimator, reliability gate, rejection cost로 구성</li></ul></li>
+      <li><b>Noise의 형태를 미리 가정하지 않고</b>, 학습 중에 추정한 residual density로 각 측정값의 reliability를 판단</li>
+      <li>Simulated benchmark 3종과 실제 측정 benchmark에서 <b>가장 낮은 예측 오차</b>를 기록</li>
+      <li>Backbone을 변경해도 효과가 유지되므로, <b>기존 PINN에 그대로 추가 가능</b></li>
+    </ul>
+    <div class="frame" style="padding:44px 30px 30px">
+      <div class="ft big">한계점 및 향후 연구</div>
+      <ul class="bl">
+        <li>실제 적용가능한 사례 (e.g. thermal connectivity)에 대한 application 연구</li>
+        <li>더 다양한 benchmark 및 coefficient 추정 실험</li>
+        <li>PINN을 활용한 이상탐지에 본 연구의 프레임워크 활용</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 36 -->
+<section class="slide divider">
+  <h1>감사합니다</h1>
+</section>
+
+<!-- 37 -->
+<section class="slide divider">
+  <h1>Appendix</h1>
+  <div class="sub" style="margin-top:56px">증명 · 전체 결과 표 · 추가 실험</div>
+</section>
+
+<!-- 38 -->
+<section class="slide" data-section="Appendix" data-title="Proposition 1: objective의 해석" data-msg="Gate와 rejection cost가 하는 일">
+  <div class="col fill between" style="font-size:33px">
+    <div>
+      <div class="navy" style="font-size:38px">(a) Relaxed trimming</div>
+      <div class="row center between" style="margin-top:10px;height:104px">
+        <div class="tex d l" style="font-size:32px">\min_{g\in[0,1]} \big\{\, g\,r^2 + \lambda_{\mathrm{rej}}(1-g) \,\big\} \;=\; \min\big\{\, r^2,\ \lambda_{\mathrm{rej}} \,\big\}</div>
+        <div style="width:840px">Gate가 자유 변수라면<br>objective는 trimmed squared loss가 됨</div>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>
+      <div class="navy" style="font-size:38px">(b) Stationary cutoff</div>
+      <div class="row center between" style="margin-top:10px;height:104px">
+        <div class="tex d l" style="font-size:32px">\frac{\partial\,(\mathcal{L}_{\mathrm{data}} + \lambda_{\mathrm{rej}}\mathcal{L}_{\mathrm{rej}})}{\partial\tilde{\tau}} \;=\; c\sum_i g_i(1-g_i)\,(r_i^{\,2}-\lambda_{\mathrm{rej}})</div>
+        <div style="width:840px">정상점에서는 cutoff 근처 <span class="tex">r^2</span>의 가중 평균이 <span class="tex">\lambda_{\mathrm{rej}}</span>와 같음</div>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>
+      <div class="navy" style="font-size:38px">(c) Highest-density inclusion</div>
+      <div class="row center between" style="margin-top:10px;height:104px">
+        <div class="tex d l" style="font-size:32px">a\to\infty:\qquad g_i \;\to\; \mathbf{1}\big\{\,\ell_\phi(\tilde{r}_i) &gt; \mu_\ell - \tau\sigma_\ell\,\big\}</div>
+        <div style="width:840px">포함되는 residual은 learned density의 superlevel set</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 39 -->
+<section class="slide" data-section="Appendix" data-title="Simulated benchmark 전체 결과" data-msg="rMAE, mean (s.d.), 10 trials">
+  <div data-table="table1" style="margin-top:10px"></div>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-section="Appendix" data-title="Coefficient recovery와 real PIV 전체 결과">
+  <div class="row" style="gap:60px;margin-top:10px">
+    <div class="col" style="width:800px">
+      <div class="cap" style="margin-bottom:14px">Coefficient 상대 오차 (%), 15% outlier</div>
+      <div data-table="coef"></div>
+    </div>
+    <div class="col grow">
+      <div class="cap" style="margin-bottom:14px">Cylinder PIV rMAE / rMSE (학습에 쓰지 않은 위치)</div>
+      <div data-table="pivFull"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-section="Appendix" data-title="추가 RealPDEBench scenario" data-msg="학습에 쓰지 않은 위치의 rMAE는 6개 조건 모두에서 naPINN이 최저">
+  <div data-table="scenarios" style="margin-top:10px"></div>
+  <div class="cap" style="margin-top:22px">rMSE는 6개 중 4개 조건에서 naPINN이 최저이고, FSI에서는 OrPINN (<span class="tex">q=2.9</span>)이 최저</div>
+</section>
+
+<!-- 42 -->
+<section class="slide" data-section="Appendix" data-title="Estimator 교체와 다른 noise 분포">
+  <div class="row" style="gap:70px;margin-top:10px">
+    <div class="col" style="width:920px">
+      <div class="cap" style="margin-bottom:14px">Estimator별 rMAE</div>
+      <div data-table="estimator"></div>
+    </div>
+    <div class="col grow">
+      <div class="cap" style="margin-bottom:14px">Noise 분포별 rMSE (<span class="tex">\lambda</span>–<span class="tex">\omega</span>, 15%)</div>
+      <div data-table="noiseFamily"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 43 -->
+<section class="slide" data-section="Appendix" data-title="Gate parameter의 변화와 초기값 sensitivity">
+  <div class="row fill" style="gap:70px;margin-top:64px">
+    <div class="col" style="width:880px">
+      <div class="cap" style="margin-bottom:10px">Joint training 중 cutoff와 steepness (<span class="tex">\lambda</span>–<span class="tex">\omega</span>)</div>
+      <div class="col fill"><img class="fit" src="assets/img/gate_params.png" alt="joint training 중 cutoff와 steepness의 변화" style="object-position:left top"></div>
+    </div>
+    <div class="col grow">
+      <div class="cap" style="margin-bottom:14px">Gate 초기값에 따른 rMAE (Allen–Cahn, 15%)</div>
+      <div data-table="gateInit"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 44 -->
+<section class="slide" data-section="Appendix" data-title="계산 비용" data-msg="Baseline에 naPINN과 같은 학습 시간을 주어도 순위는 유지">
+  <div class="row" style="gap:60px;margin-top:10px">
+    <div class="col" style="width:700px">
+      <div class="cap" style="margin-bottom:14px">Update당 시간 (초, RTX A6000)</div>
+      <div data-table="compute"></div>
+    </div>
+    <div class="col grow">
+      <div class="cap" style="margin-bottom:14px">같은 wall-clock에서의 rMAE (15% outlier)</div>
+      <div data-table="wallclock"></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/anim-data.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/hero3d.js"></script>
+<script src="js/coef-data.js"></script>
+<script src="js/coef3d.js"></script>
+<script>
+/* Render math first (it changes layout), then charts and figures, once the text font is ready. */
+(function () {
+  var done = false;
+  function run() {
+    if (done) return;
+    done = true;
+    renderMath(); renderCharts(); renderFigures(); renderAnims(); initHero(); initCoef();
+    document.body.classList.add('ready');
+  }
+  var p = (document.fonts && document.fonts.load) ? document.fonts.load('26px "Pretendard Variable"') : Promise.resolve();
+  p.then(run, run);
+  setTimeout(run, 1500);
+})();
+</script>
+</body>
+</html>
